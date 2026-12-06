@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Date Night Gacha 🎀 Hadiah Ultah Spesial</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Canvas Confetti for Cute Celebrations -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            fredoka: ['Fredoka', 'sans-serif'],
+            nunito: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            kawaii: {
+              pink: '#FF8FB1',
+              pinkLight: '#FFE5EC',
+              pinkDark: '#FB6F92',
+              mint: '#9BF6FF',
+              mintDark: '#56CFE1',
+              cream: '#FFF9F0',
+              yellow: '#FFD166',
+              purple: '#BDB2FF',
+              purpleDark: '#9B5DE5',
+              brown: '#5C4742'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #FFF5F7;
+      background-image: 
+        radial-gradient(#FFD6E0 2px, transparent 2px),
+        radial-gradient(#FFE5EC 2px, #FFF5F7 2px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+      color: #5C4742;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Kawaii 3D Button Style */
+    .btn-kawaii {
+      transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 5px 0 rgba(92, 71, 66, 0.25);
+    }
+    .btn-kawaii:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 rgba(92, 71, 66, 0.25);
+    }
+    .btn-kawaii:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 rgba(92, 71, 66, 0.25);
+    }
+
+    /* Gacha Machine Dome Glass Shine */
+    .dome-glass {
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.25) 45%, rgba(255, 229, 236, 0.45) 100%);
+      box-shadow: 
+        inset 0 10px 25px rgba(255, 255, 255, 0.9),
+        inset 0 -10px 20px rgba(251, 111, 146, 0.2),
+        0 10px 25px rgba(251, 111, 146, 0.2);
+    }
+
+    /* Capsule Floating & Mixing Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+      50% { transform: translateY(-6px) rotate(calc(var(--rot, 0deg) + 8deg)); }
+    }
+
+    @keyframes tumble {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(-18px, -35px) rotate(-120deg); }
+      50% { transform: translate(15px, -50px) rotate(90deg); }
+      75% { transform: translate(-10px, -20px) rotate(220deg); }
+      100% { transform: translate(0, 0) rotate(360deg); }
+    }
+
+    .capsule-idle {
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+
+    .capsule-mixing {
+      animation: tumble 0.45s ease-in-out infinite !important;
+    }
+
+    /* Crank / Knob Spin Animation */
+    @keyframes crankSpin {
+      0% { transform: rotate(0deg); }
+      60% { transform: rotate(380deg); }
+      80% { transform: rotate(350deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .crank-spinning {
+      animation: crankSpin 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Machine Shake */
+    @keyframes machineShake {
+      0%, 100% { transform: translateX(0) rotate(0); }
+      20% { transform: translateX(-5px) rotate(-1.5deg); }
+      40% { transform: translateX(5px) rotate(1.5deg); }
+      60% { transform: translateX(-4px) rotate(-1deg); }
+      80% { transform: translateX(4px) rotate(1deg); }
+    }
+
+    .machine-shaking {
+      animation: machineShake 0.4s ease-in-out 2;
+    }
+
+    /* Drop Capsule Out Chute */
+    @keyframes dropChute {
+      0% { transform: translateY(-40px) scale(0.4) rotate(-90deg); opacity: 0; }
+      60% { transform: translateY(8px) scale(1.05) rotate(15deg); opacity: 1; }
+      80% { transform: translateY(-4px) scale(0.95) rotate(-5deg); }
+      100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .capsule-dropped {
+      animation: dropChute 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Capsule Opening Animation in Modal */
+    @keyframes popTopHalf {
+      0% { transform: translateY(0) rotate(0); opacity: 1; }
+      40% { transform: translateY(-15px) rotate(-8deg); }
+      100% { transform: translateY(-110px) translateX(-35px) rotate(-35deg); opacity: 0; }
+    }
+
+    @keyframes popBottomHalf {
+      0% { transform: translateY(0) rotate(0); opacity: 1; }
+      40% { transform: translateY(10px) rotate(6deg); }
+      100% { transform: translateY(100px) translateX(35px) rotate(25deg); opacity: 0; }
+    }
+
+    @keyframes revealCard {
+      0% { transform: scale(0.2) rotate(-10deg); opacity: 0; }
+      70% { transform: scale(1.06) rotate(2deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .open-top {
+      animation: popTopHalf 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .open-bottom {
+      animation: popBottomHalf 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .reveal-prize {
+      animation: revealCard 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s forwards;
+    }
+
+    /* Stamp Effect for Redeemed Coupons */
+    @keyframes stampSlam {
+      0% { transform: scale(2.5) rotate(-25deg); opacity: 0; }
+      70% { transform: scale(0.9) rotate(-12deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-14deg); opacity: 0.92; }
+    }
+    .stamp-used {
+      animation: stampSlam 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFE5EC;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FF8FB1;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-pink-200 selection:text-pink-900">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="w-full max-w-4xl mx-auto px-4 pt-4 pb-2 flex flex-wrap items-center justify-between gap-2 z-20">
+    <!-- Brand / Title Badge -->
+    <div class="flex items-center gap-2 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full border-2 border-pink-300 shadow-sm">
+      <span class="text-2xl animate-bounce">🎂</span>
+      <div>
+        <h1 class="text-lg sm:text-xl font-bold text-pink-500 leading-none tracking-wide">Date Night Gacha</h1>
+        <p class="text-[11px] font-bold text-amber-800/70">Edisi Spesial Ulang Tahun ✨</p>
+      </div>
+    </div>
+
+    <!-- Action Controls -->
+    <div class="flex items-center gap-2">
+      <!-- Sound Toggle Button -->
+      <button id="btn-sound" onclick="toggleSound()" title="Suara Efek"
+        class="btn-kawaii bg-white hover:bg-pink-50 text-pink-500 border-2 border-pink-300 p-2.5 rounded-full flex items-center justify-center">
+        <span id="sound-icon" class="text-lg leading-none">🔊</span>
+      </button>
+
+      <!-- Customize Prizes Button -->
+      <button onclick="openEditModal()"
+        class="btn-kawaii bg-amber-100 hover:bg-amber-200 text-amber-900 border-2 border-amber-300 px-3.5 py-2 rounded-full font-display font-semibold text-sm flex items-center gap-1.5">
+        <span>⚙️</span>
+        <span class="hidden sm:inline">Atur Hadiah</span>
+      </button>
+
+      <!-- My Coupons / Wallet Button -->
+      <button onclick="openWalletModal()"
+        class="btn-kawaii bg-pink-400 hover:bg-pink-500 text-white border-2 border-pink-600 px-4 py-2 rounded-full font-display font-semibold text-sm flex items-center gap-1.5 relative">
+        <span>🎟️</span>
+        <span>Kuponku</span>
+        <span id="coupon-badge" class="bg-yellow-300 text-amber-900 text-xs font-extrabold px-2 py-0.5 rounded-full border border-amber-600 ml-0.5">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN GACHA MACHINE AREA -->
+  <main class="flex-1 flex flex-col items-center justify-center px-4 py-3 relative">
+    
+    <!-- Greeting Banner -->
+    <div class="text-center mb-3 max-w-md">
+      <div class="inline-block bg-white/80 backdrop-blur-sm border-2 border-pink-200 rounded-2xl px-4 py-1.5 shadow-sm">
+        <p id="greeting-text" class="text-sm sm:text-base font-bold text-pink-600">
+          Selamat Ulang Tahun Sayang! 🎉 Putar tuasnya & ambil hadiah kencanmu!
+        </p>
+      </div>
+    </div>
+
+    <!-- GACHA MACHINE ILLUSTRATION CONTAINER -->
+    <div id="gacha-machine" class="relative w-full max-w-[330px] sm:max-w-[360px] flex flex-col items-center select-none my-1">
+      
+      <!-- Top Decorative Crown / Bow -->
+      <div class="relative z-20 -mb-4 flex flex-col items-center">
+        <div class="bg-pink-400 text-white font-display font-bold text-xs tracking-widest uppercase px-5 py-1 rounded-full border-4 border-white shadow-md flex items-center gap-1.5">
+          <span>💖</span> LOVE CAPSULE <span>💖</span>
+        </div>
+      </div>
+
+      <!-- Upper Glass Dome (Contains Bouncing Capsules) -->
+      <div class="relative w-[270px] h-[240px] sm:w-[300px] sm:h-[260px] rounded-t-[140px] rounded-b-[45px] border-[6px] border-pink-300 dome-glass overflow-hidden z-10 flex items-end justify-center">
+        <!-- Glass Highlight Reflection -->
+        <div class="absolute top-6 left-7 w-12 h-24 bg-white/60 rounded-full -rotate-25 pointer-events-none blur-[1px]"></div>
+        <div class="absolute top-12 left-16 w-4 h-4 bg-white/80 rounded-full pointer-events-none"></div>
+
+        <!-- Capsules Container inside Dome -->
+        <div id="dome-capsules" class="relative w-full h-full">
+          <!-- Capsules injected dynamically via JS -->
+        </div>
+
+        <!-- Inner Bottom Chute Funnel -->
+        <div class="absolute bottom-0 w-full h-8 bg-gradient-to-t from-pink-300/60 to-transparent pointer-events-none"></div>
+      </div>
+
+      <!-- Middle Collar Ring -->
+      <div class="w-[286px] sm:w-[318px] h-7 bg-gradient-to-r from-pink-400 via-pink-300 to-pink-400 rounded-full border-4 border-white shadow-md z-20 -mt-2 flex items-center justify-around px-6">
+        <span class="w-2.5 h-2.5 rounded-full bg-yellow-200"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-yellow-200"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-yellow-200"></span>
+      </div>
+
+      <!-- Lower Machine Body (Control Panel & Exit Chute) -->
+      <div class="w-[265px] sm:w-[295px] bg-gradient-to-b from-pink-400 to-pink-500 rounded-b-[40px] border-x-[6px] border-b-[6px] border-pink-300 shadow-xl pt-4 pb-5 px-5 -mt-1 z-10 relative">
+        
+        <!-- Control Row: Coin Slot + Interactive Rotary Crank -->
+        <div class="flex items-center justify-between bg-pink-100/95 rounded-3xl p-3 border-4 border-pink-200 shadow-inner">
+          
+          <!-- Left: Coin Slot & Free Play Badge -->
+          <div class="flex flex-col items-center pl-1">
+            <div class="bg-amber-200 border-2 border-amber-400 rounded-xl px-2.5 py-1 text-center shadow-sm mb-1.5">
+              <span class="block text-[10px] font-extrabold text-amber-800 uppercase">Gratis Ultah</span>
+              <span class="font-display font-bold text-xs text-pink-600">∞ KOIN</span>
+            </div>
+            <!-- Coin Slot Visual -->
+            <div class="w-9 h-11 bg-slate-200 rounded-lg border-2 border-slate-400 flex items-center justify-center shadow-inner relative">
+              <div class="w-1.5 h-7 bg-slate-700 rounded-full"></div>
+              <div id="coin-anim" class="hidden absolute -top-4 w-6 h-6 rounded-full bg-yellow-300 border-2 border-amber-500 text-[10px] font-bold flex items-center justify-center text-amber-800 shadow">★</div>
+            </div>
+          </div>
+
+          <!-- Center/Right: Interactive Crank Handle -->
+          <div class="flex flex-col items-center pr-1">
+            <button id="crank-btn" onclick="spinGacha()" aria-label="Putar Tuas Gacha"
+              class="group relative w-24 h-24 rounded-full bg-white border-4 border-pink-300 shadow-lg flex items-center justify-center cursor-pointer hover:scale-105 active:scale-95 transition-transform focus:outline-none">
+              <!-- Outer Decorative Dots -->
+              <div class="absolute inset-1.5 rounded-full border-2 border-dashed border-pink-300 pointer-events-none"></div>
+              
+              <!-- Rotating Handle Bar -->
+              <div id="crank-handle" class="w-20 h-6 bg-gradient-to-r from-yellow-300 via-amber-300 to-yellow-300 rounded-full border-2 border-amber-500 shadow-md flex items-center justify-between px-1.5 relative">
+                <div class="w-3 h-3 rounded-full bg-white/80"></div>
+                <div class="w-6 h-6 rounded-full bg-pink-400 border-2 border-white shadow"></div>
+                <div class="w-3 h-3 rounded-full bg-white/80"></div>
+              </div>
+            </button>
+            <span class="text-[11px] font-extrabold text-pink-600 mt-1 tracking-wide">KLIK TUAS!</span>
+          </div>
+        </div>
+
+        <!-- Bottom Exit Door / Chute -->
+        <div class="mt-4 flex flex-col items-center">
+          <div class="w-32 h-20 bg-pink-900/80 rounded-t-2xl rounded-b-3xl border-4 border-pink-200 shadow-inner relative overflow-hidden flex items-center justify-center">
+            <!-- Plastic Flap -->
+            <div class="absolute top-0 inset-x-0 h-5 bg-pink-300/40 border-b border-pink-200/50 rounded-b-lg z-20 pointer-events-none"></div>
+            
+            <!-- Dropped Capsule Appears Here -->
+            <div id="exit-slot-content" class="flex items-center justify-center w-full h-full">
+              <span class="text-pink-200/50 text-xs font-display">Ambil di sini</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cute Machine Feet -->
+        <div class="absolute -bottom-3.5 left-7 w-10 h-4 bg-pink-600 rounded-b-xl -z-10"></div>
+        <div class="absolute -bottom-3.5 right-7 w-10 h-4 bg-pink-600 rounded-b-xl -z-10"></div>
+      </div>
+
+      <!-- Big Primary Spin CTA Button (Easy to tap on mobile) -->
+      <button id="spin-cta-btn" onclick="spinGacha()"
+        class="btn-kawaii mt-6 bg-gradient-to-r from-pink-400 via-rose-400 to-pink-500 text-white font-display font-bold text-lg sm:text-xl px-8 py-3.5 rounded-full border-4 border-white shadow-lg flex items-center gap-2.5">
+        <span class="text-2xl">✨</span>
+        <span>PUTAR GACHA SEKARANG!</span>
+      </button>
+
+    </div>
+
+    <!-- Rarity Legend Pill -->
+    <div class="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs font-bold">
+      <span class="bg-white/90 px-3 py-1 rounded-full border border-sky-300 text-sky-600 flex items-center gap-1">
+        <span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span> Common (Lucu)
+      </span>
+      <span class="bg-white/90 px-3 py-1 rounded-full border border-purple-300 text-purple-600 flex items-center gap-1">
+        <span class="w-2.5 h-2.5 rounded-full bg-purple-400 inline-block"></span> Rare (Spesial)
+      </span>
+      <span class="bg-white/90 px-3 py-1 rounded-full border border-amber-400 text-amber-600 flex items-center gap-1">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> SSR (Super Langka)
+      </span>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="text-center py-3 px-4 text-xs font-bold text-pink-400">
+    Dibuat penuh cinta khusus untuk hari ulang tahunmu 💝
+  </footer>
+
+  <!-- =====================================================================
+       MODAL 1: CAPSULE OPENING & PRIZE REVEAL MODAL
+  ====================================================================== -->
+  <div id="reveal-modal" class="fixed inset-0 bg-pink-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="relative w-full max-w-sm flex flex-col items-center justify-center">
+      
+      <!-- Giant Splitting Capsule Animation Stage -->
+      <div id="capsule-stage" class="relative w-44 h-44 flex items-center justify-center cursor-pointer" onclick="crackOpenCapsule()">
+        <!-- Top Half of Capsule -->
+        <div id="cap-top" class="absolute top-0 w-40 h-20 rounded-t-full border-4 border-white shadow-lg bg-pink-400 flex items-center justify-center overflow-hidden z-20">
+          <div class="w-24 h-6 bg-white/40 rounded-full -rotate-12 -mt-6 -ml-8"></div>
+        </div>
+        <!-- Bottom Half of Capsule -->
+        <div id="cap-bottom" class="absolute bottom-0 w-40 h-20 rounded-b-full border-4 border-white shadow-lg bg-white flex items-center justify-center z-20">
+          <span class="text-xs font-display font-bold text-pink-400 tracking-wider">TAP UNTUK BUKA!</span>
+        </div>
+        <!-- Glow Behind Capsule -->
+        <div class="absolute inset-0 bg-yellow-200/60 rounded-full blur-xl animate-pulse -z-10"></div>
+      </div>
+
+      <!-- Revealed Prize Card (Hidden initially until capsule cracks open) -->
+      <div id="prize-card" class="hidden opacity-0 w-full bg-white rounded-3xl border-4 border-pink-300 p-6 text-center shadow-2xl relative overflow-hidden">
+        <!-- Decorative Top Ribbon -->
+        <div id="prize-rarity-badge" class="inline-block px-4 py-1 rounded-full text-xs font-display font-bold uppercase tracking-wider mb-3 border-2">
+          SSR • SUPER RARE
+        </div>
+
+        <!-- Prize Emoji Icon -->
+        <div id="prize-emoji" class="text-6xl my-2 drop-shadow-sm animate-bounce">
+          🍽️
+        </div>
+
+        <!-- Prize Title -->
+        <h2 id="prize-title" class="text-2xl font-display font-bold text-amber-950 mt-2 mb-1">
+          Bebas Pilih Makan Malam
+        </h2>
+
+        <!-- Prize Description -->
+        <p id="prize-desc" class="text-sm text-amber-800/80 font-semibold mb-5">
+          Kupon resmi tersimpan di Dompet Kuponmu! Tunjukkan ke pacarmu kapan saja untuk ditukar.
+        </p>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+          <button onclick="closeRevealModal()"
+            class="btn-kawaii bg-pink-400 hover:bg-pink-500 text-white font-display font-bold py-2.5 px-6 rounded-full border-2 border-pink-600 text-sm flex-1">
+            Simpan & Tutup 💖
+          </button>
+          <button onclick="closeRevealModal(); openWalletModal();"
+            class="btn-kawaii bg-amber-100 hover:bg-amber-200 text-amber-900 font-display font-bold py-2.5 px-4 rounded-full border-2 border-amber-300 text-sm">
+            Lihat Kuponku 🎟️
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: MY COUPONS WALLET ('Kuponku')
+  ====================================================================== -->
+  <div id="wallet-modal" class="fixed inset-0 bg-pink-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-cream w-full max-w-lg rounded-3xl border-4 border-pink-300 shadow-2xl flex flex-col max-h-[85vh] overflow-hidden">
+      
+      <!-- Modal Header -->
+      <div class="bg-pink-400 px-5 py-4 flex items-center justify-between text-white border-b-4 border-pink-300">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🎟️</span>
+          <div>
+            <h2 class="text-xl font-display font-bold leading-tight">Dompet Kuponku</h2>
+            <p class="text-xs text-pink-100 font-semibold">Klik "Gunakan Kupon" saat kamu menukarnya!</p>
+          </div>
+        </div>
+        <button onclick="closeWalletModal()" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center font-bold text-lg">✕</button>
+      </div>
+
+      <!-- Coupon List Container -->
+      <div id="wallet-list" class="p-4 overflow-y-auto space-y-3 flex-1 bg-[#FFF9F5]">
+        <!-- Coupons populated via JS -->
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-3 bg-pink-50 border-t-2 border-pink-200 flex justify-between items-center text-xs text-amber-900/70 font-bold px-5">
+        <span id="wallet-stats">Total: 0 Kupon</span>
+        <button onclick="closeWalletModal()" class="btn-kawaii bg-pink-400 text-white px-5 py-2 rounded-full font-display">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: CUSTOMIZE PRIZES PANEL ('Atur Hadiah')
+  ====================================================================== -->
+  <div id="edit-modal" class="fixed inset-0 bg-pink-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xl rounded-3xl border-4 border-amber-300 shadow-2xl flex flex-col max-h-[88vh] overflow-hidden">
+      
+      <!-- Header -->
+      <div class="bg-amber-300 px-5 py-4 flex items-center justify-between text-amber-950 border-b-4 border-amber-200">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">⚙️</span>
+          <div>
+            <h2 class="text-xl font-display font-bold leading-tight">Kustomisasi Daftar Hadiah</h2>
+            <p class="text-xs text-amber-900/80 font-bold">Tambah, ubah, atau hapus isi kapsul gacha</p>
+          </div>
+        </div>
+        <button onclick="closeEditModal()" class="w-9 h-9 rounded-full bg-white/50 hover:bg-white/80 flex items-center justify-center font-bold text-lg">✕</button>
+      </div>
+
+      <!-- Add / Edit Form -->
+      <form id="prize-form" onsubmit="savePrizeForm(event)" class="p-4 bg-amber-50/70 border-b-2 border-amber-200 space-y-3">
+        <input type="hidden" id="edit-prize-id" value="" />
+        
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <!-- Emoji Picker Input -->
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-extrabold text-amber-900 mb-1">Ikon</label>
+            <input type="text" id="input-emoji" maxlength="4" value="🎁" required
+              class="w-full text-center text-xl bg-white border-2 border-amber-300 rounded-xl py-1.5 focus:outline-none focus:border-pink-400" />
+          </div>
+
+          <!-- Title Input -->
+          <div class="sm:col-span-6">
+            <label class="block text-[11px] font-extrabold text-amber-900 mb-1">Nama Hadiah / Kupon</label>
+            <input type="text" id="input-title" placeholder="Contoh: Traktir Es Krim Mixue" required
+              class="w-full text-sm font-bold bg-white border-2 border-amber-300 rounded-xl px-3 py-2 focus:outline-none focus:border-pink-400" />
+          </div>
+
+          <!-- Rarity Select -->
+          <div class="sm:col-span-4">
+            <label class="block text-[11px] font-extrabold text-amber-900 mb-1">Kelangkaan</label>
+            <select id="input-rarity"
+              class="w-full text-sm font-bold bg-white border-2 border-amber-300 rounded-xl px-2.5 py-2 focus:outline-none focus:border-pink-400">
+              <option value="common">Common (Biru)</option>
+              <option value="rare">Rare (Ungu)</option>
+              <option value="ssr">SSR (Emas)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex items-center gap-1.5 text-xs">
+            <span class="font-bold text-amber-800">Pilih cepat ikon:</span>
+            <button type="button" onclick="setEmoji('🍜')" class="hover:scale-125 transition">🍜</button>
+            <button type="button" onclick="setEmoji('🎬')" class="hover:scale-125 transition">🎬</button>
+            <button type="button" onclick="setEmoji('💆‍♂️')" class="hover:scale-125 transition">💆‍♂️</button>
+            <button type="button" onclick="setEmoji('🧋')" class="hover:scale-125 transition">🧋</button>
+            <button type="button" onclick="setEmoji('🤗')" class="hover:scale-125 transition">🤗</button>
+            <button type="button" onclick="setEmoji('👑')" class="hover:scale-125 transition">👑</button>
+            <button type="button" onclick="setEmoji('🛍️')" class="hover:scale-125 transition">🛍️</button>
+          </div>
+
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" id="btn-cancel-edit" onclick="resetPrizeForm()" class="hidden text-xs font-bold text-slate-500 hover:text-slate-700 px-3 py-2">
+              Batal
+            </button>
+            <button type="submit" id="btn-submit-prize"
+              class="btn-kawaii bg-pink-400 hover:bg-pink-500 text-white font-display font-bold text-xs px-4 py-2 rounded-full border-2 border-pink-600">
+              + Tambah Hadiah
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Existing Prizes List -->
+      <div id="edit-prizes-list" class="p-4 overflow-y-auto space-y-2 flex-1 bg-white">
+        <!-- List injected via JS -->
+      </div>
+
+      <!-- Footer with Reset Default Option -->
+      <div class="p-3 bg-amber-50 border-t-2 border-amber-200 flex justify-between items-center px-5">
+        <button type="button" onclick="resetToDefaultPrizes()" class="text-xs font-bold text-rose-500 hover:underline">
+          ↺ Reset ke Hadiah Default
+        </button>
+        <button type="button" onclick="closeEditModal()" class="btn-kawaii bg-amber-400 text-amber-950 font-display font-bold text-xs px-5 py-2 rounded-full border-2 border-amber-500">
+          Selesai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM TOAST NOTIFICATION (Replaces alert) -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none transition-all duration-300 opacity-0 translate-y-4">
+    <div id="toast-msg" class="bg-amber-950 text-white font-display font-semibold text-sm px-5 py-2.5 rounded-full shadow-xl border-2 border-pink-300 flex items-center gap-2">
+      <span>✨</span> <span id="toast-text">Pesan notifikasi</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT LOGIC (Audio Engine, State, Gacha Animations, Storage)
+  ====================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. SYNTHESIZED SOUND EFFECTS (Web Audio API - Zero External Files)
+    // =========================================================================
+    let audioCtx = null;
+    let isMuted = false;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function toggleSound() {
+      isMuted = !isMuted;
+      const icon = document.getElementById('sound-icon');
+      icon.textContent = isMuted ? '🔇' : '🔊';
+      showToast(isMuted ? 'Suara dimatikan' : 'Suara diaktifkan 🎵');
+    }
+
+    // Sound 1: Coin Insert ("Ting-ting!")
+    function playCoinSound() {
+      if (isMuted) return;
+      initAudio();
+      const now = audioCtx.currentTime;
+      
+      [987.77, 1318.51].forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + i * 0.08);
+        
+        gain.gain.setValueAtTime(0.18, now + i * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.35);
+        
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + i * 0.08);
+        osc.stop(now + i * 0.08 + 0.36);
+      });
+    }
+
+    // Sound 2: Mechanical Crank Ratchet ("Krek-krek-krek")
+    function playCrankSound() {
+      if (isMuted) return;
+      initAudio();
+      const now = audioCtx.currentTime;
+      for (let i = 0; i < 6; i++) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(220 + i * 35, now + i * 0.11);
+        osc.frequency.exponentialRampToValueAtTime(90, now + i * 0.11 + 0.07);
+
+        gain.gain.setValueAtTime(0.15, now + i * 0.11);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.08);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + i * 0.11);
+        osc.stop(now + i * 0.11 + 0.09);
+      }
+    }
+
+    // Sound 3: Capsule Drop ("Plop!")
+    function playDropSound() {
+      if (isMuted) return;
+      initAudio();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(300, now);
+      osc.frequency.exponentialRampToValueAtTime(620, now + 0.12);
+      
+      gain.gain.setValueAtTime(0.22, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.17);
+    }
+
+    // Sound 4: Capsule Pop & Fanfare Melody
+    function playFanfareSound(rarity) {
+      if (isMuted) return;
+      initAudio();
+      const now = audioCtx.currentTime;
+
+      // Pop noise burst
+      const popOsc = audioCtx.createOscillator();
+      const popGain = audioCtx.createGain();
+      popOsc.type = 'sine';
+      popOsc.frequency.setValueAtTime(180, now);
+      popOsc.frequency.exponentialRampToValueAtTime(880, now + 0.1);
+      popGain.gain.setValueAtTime(0.25, now);
+      popGain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      popOsc.connect(popGain);
+      popGain.connect(audioCtx.destination);
+      popOsc.start(now);
+      popOsc.stop(now + 0.13);
+
+      // Cute arpeggio notes
+      const notes = rarity === 'ssr' 
+        ? [523.25, 659.25, 783.99, 1046.50, 1318.51] // C5 E5 G5 C6 E6
+        : [523.25, 659.25, 783.99, 1046.50];         // C5 E5 G5 C6
+
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        const startTime = now + 0.1 + idx * 0.09;
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        gain.gain.setValueAtTime(0.18, startTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.45);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + 0.46);
+      });
+    }
+
+    // =========================================================================
+    // 2. DATA STATE & LOCALSTORAGE MANAGEMENT
+    // =========================================================================
+    const STORAGE_PRIZES_KEY = 'datenight_gacha_prizes_v1';
+    const STORAGE_WALLET_KEY = 'datenight_gacha_wallet_v1';
+
+    const DEFAULT_PRIZES = [
+      { id: 'p1', emoji: '🍽️', title: 'Bebas mau dimasakin apapun', rarity: 'rare' },
+      { id: 'p2', emoji: '💆‍♂️', title: 'Pijat Punggung 20 Menit', rarity: 'common' },
+      { id: 'p3', emoji: '🎬', title: 'Movie Date on Me', rarity: 'rare' },
+      { id: 'p4', emoji: '🧋', title: 'Jajan Kopi Gratis', rarity: 'common' },
+      { id: 'p5', emoji: '🤗', title: 'Peluk & Cium Sepuasnya', rarity: 'common' },
+      { id: 'p6', emoji: '👑', title: 'Kartu Bebas Ngambek 1x', rarity: 'ssr' },
+      { id: 'p7', emoji: '🛍️', title: 'Wishlist Checkout Maksimal 200rb', rarity: 'ssr' },
+      { id: 'p8', emoji: '🥰', title: 'Voucher Yes Day (Selama 2 Jam)', rarity: 'rare' }
+    ];
+
+    let prizes = [];
+    let wallet = [];
+    let isSpinning = false;
+    let currentWonPrize = null;
+    let isCapsuleOpened = false;
+
+    const RARITY_CONFIG = {
+      common: {
+        label: 'COMMON • LUCU',
+        weight: 55,
+        capTopClass: 'bg-sky-400',
+        badgeClass: 'bg-sky-100 text-sky-700 border-sky-300',
+        cardBorder: 'border-sky-300',
+        ballColor: '#38BDF8'
+      },
+      rare: {
+        label: 'RARE • SPESIAL',
+        weight: 32,
+        capTopClass: 'bg-purple-400',
+        badgeClass: 'bg-purple-100 text-purple-700 border-purple-300',
+        cardBorder: 'border-purple-300',
+        ballColor: '#C084FC'
+      },
+      ssr: {
+        label: 'SSR • SUPER LANGKA ✨',
+        weight: 13,
+        capTopClass: 'bg-amber-400',
+        badgeClass: 'bg-amber-100 text-amber-800 border-amber-400',
+        cardBorder: 'border-amber-400',
+        ballColor: '#FBBF24'
+      }
+    };
+
+    function loadData() {
+      try {
+        const savedPrizes = localStorage.getItem(STORAGE_PRIZES_KEY);
+        prizes = savedPrizes ? JSON.parse(savedPrizes) : [...DEFAULT_PRIZES];
+        if (!Array.isArray(prizes) || prizes.length === 0) {
+          prizes = [...DEFAULT_PRIZES];
+        }
+
+        const savedWallet = localStorage.getItem(STORAGE_WALLET_KEY);
+        wallet = savedWallet ? JSON.parse(savedWallet) : [];
+      } catch (e) {
+        prizes = [...DEFAULT_PRIZES];
+        wallet = [];
+      }
+      updateWalletBadge();
+    }
+
+    function savePrizes() {
+      localStorage.setItem(STORAGE_PRIZES_KEY, JSON.stringify(prizes));
+    }
+
+    function saveWallet() {
+      localStorage.setItem(STORAGE_WALLET_KEY, JSON.stringify(wallet));
+      updateWalletBadge();
+    }
+
+    function updateWalletBadge() {
+      const unusedCount = wallet.filter(item => !item.used).length;
+      document.getElementById('coupon-badge').textContent = unusedCount;
+    }
+
+    // =========================================================================
+    // 3. RENDER CAPSULES INSIDE THE GLASS DOME
+    // =========================================================================
+    function renderDomeCapsules() {
+      const container = document.getElementById('dome-capsules');
+      container.innerHTML = '';
+
+      const colors = [
+        '#FF8FB1', '#38BDF8', '#FBBF24', '#C084FC', 
+        '#34D399', '#FB7185', '#60A5FA', '#F472B6',
+        '#A78BFA', '#FCD34D', '#4ADE80', '#FF8FB1'
+      ];
+
+      // Pre-arranged natural pile positions inside the dome
+      const positions = [
+        { left: '12%', bottom: '8px', rot: -25, delay: '0s' },
+        { left: '32%', bottom: '6px', rot: 15, delay: '0.4s' },
+        { left: '53%', bottom: '10px', rot: -10, delay: '0.8s' },
+        { left: '72%', bottom: '8px', rot: 35, delay: '0.2s' },
+        { left: '18%', bottom: '46px', rot: 40, delay: '0.6s' },
+        { left: '40%', bottom: '44px', rot: -30, delay: '1.1s' },
+        { left: '62%', bottom: '48px', rot: 20, delay: '0.3s' },
+        { left: '26%', bottom: '82px', rot: -15, delay: '0.9s' },
+        { left: '50%', bottom: '80px', rot: 55, delay: '0.5s' },
+        { left: '38%', bottom: '114px', rot: -45, delay: '0.7s' }
+      ];
+
+      positions.forEach((pos, index) => {
+        const color = colors[index % colors.length];
+        const cap = document.createElement('div');
+        cap.className = 'gacha-ball capsule-idle absolute w-12 h-12 rounded-full border-[3px] border-white shadow-md overflow-hidden flex flex-col';
+        cap.style.left = pos.left;
+        cap.style.bottom = pos.bottom;
+        cap.style.setProperty('--rot', `${pos.rot}deg`);
+        cap.style.animationDelay = pos.delay;
+
+        // Two-tone capsule sphere
+        cap.innerHTML = `
+          <div class="w-full h-1/2" style="background-color: ${color};"></div>
+          <div class="w-full h-1/2 bg-white/95 border-t border-slate-200 relative">
+            <div class="w-3 h-1.5 bg-white/80 rounded-full absolute -top-3 left-2"></div>
+          </div>
+        `;
+        container.appendChild(cap);
+      });
+    }
+
+    // =========================================================================
+    // 4. GACHA SPIN & CAPSULE OPENING SEQUENCE
+    // =========================================================================
+    function pickWeightedPrize() {
+      if (prizes.length === 0) return null;
+      
+      // Build weighted pool
+      const weightedPool = [];
+      prizes.forEach(p => {
+        const weight = RARITY_CONFIG[p.rarity]?.weight || 40;
+        for (let i = 0; i < weight; i++) {
+          weightedPool.push(p);
+        }
+      });
+
+      const randomIndex = Math.floor(Math.random() * weightedPool.length);
+      return weightedPool[randomIndex];
+    }
+
+    function spinGacha() {
+      if (isSpinning) return;
+      if (prizes.length === 0) {
+        showToast('Daftar hadiah kosong! Tambahkan hadiah dulu di menu Atur Hadiah ⚙️');
+        openEditModal();
+        return;
+      }
+
+      isSpinning = true;
+      const crankBtn = document.getElementById('crank-btn');
+      const spinCtaBtn = document.getElementById('spin-cta-btn');
+      const crankHandle = document.getElementById('crank-handle');
+      const machine = document.getElementById('gacha-machine');
+      const coinAnim = document.getElementById('coin-anim');
+      const exitSlot = document.getElementById('exit-slot-content');
+      const balls = document.querySelectorAll('.gacha-ball');
+
+      crankBtn.disabled = true;
+      spinCtaBtn.disabled = true;
+      spinCtaBtn.classList.add('opacity-70');
+      exitSlot.innerHTML = `<span class="text-pink-200/50 text-xs font-display">Memutar...</span>`;
+
+      // Step 1: Insert Coin Animation & Sound
+      playCoinSound();
+      coinAnim.classList.remove('hidden');
+      coinAnim.animate([
+        { transform: 'translateY(-12px) scale(1)', opacity: 1 },
+        { transform: 'translateY(14px) scale(0.7)', opacity: 0 }
+      ], { duration: 350, easing: 'ease-in' });
+
+      setTimeout(() => {
+        coinAnim.classList.add('hidden');
+        
+        // Step 2: Turn Crank & Mix Balls inside Dome
+        playCrankSound();
+        crankHandle.classList.add('crank-spinning');
+        machine.classList.add('machine-shaking');
+        balls.forEach(b => b.classList.add('capsule-mixing'));
+      }, 250);
+
+      // Step 3: Capsule Drops into Exit Chute
+      setTimeout(() => {
+        crankHandle.classList.remove('crank-spinning');
+        machine.classList.remove('machine-shaking');
+        balls.forEach(b => b.classList.remove('capsule-mixing'));
+
+        currentWonPrize = pickWeightedPrize();
+        const rarityStyle = RARITY_CONFIG[currentWonPrize.rarity] || RARITY_CONFIG.common;
+
+        playDropSound();
+        exitSlot.innerHTML = `
+          <div onclick="openRevealModal()" class="capsule-dropped cursor-pointer w-12 h-12 rounded-full border-[3px] border-white shadow-lg overflow-hidden flex flex-col hover:scale-110 transition-transform" title="Klik untuk buka!">
+            <div class="w-full h-1/2 ${rarityStyle.capTopClass}"></div>
+            <div class="w-full h-1/2 bg-white"></div>
+          </div>
+        `;
+      }, 1250);
+
+      // Step 4: Automatically Pop Open Reveal Modal
+      setTimeout(() => {
+        openRevealModal();
+        crankBtn.disabled = false;
+        spinCtaBtn.disabled = false;
+        spinCtaBtn.classList.remove('opacity-70');
+        isSpinning = false;
+      }, 1850);
+    }
+
+    function openRevealModal() {
+      if (!currentWonPrize) return;
+      isCapsuleOpened = false;
+
+      const modal = document.getElementById('reveal-modal');
+      const stage = document.getElementById('capsule-stage');
+      const capTop = document.getElementById('cap-top');
+      const capBottom = document.getElementById('cap-bottom');
+      const prizeCard = document.getElementById('prize-card');
+
+      const rarityStyle = RARITY_CONFIG[currentWonPrize.rarity] || RARITY_CONFIG.common;
+
+      // Reset classes
+      stage.classList.remove('hidden');
+      capTop.className = `absolute top-0 w-40 h-20 rounded-t-full border-4 border-white shadow-lg ${rarityStyle.capTopClass} flex items-center justify-center overflow-hidden z-20`;
+      capBottom.className = `absolute bottom-0 w-40 h-20 rounded-b-full border-4 border-white shadow-lg bg-white flex items-center justify-center z-20`;
+      
+      prizeCard.classList.add('hidden', 'opacity-0');
+      prizeCard.classList.remove('reveal-prize');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      // Auto-crack open after short suspense pause (or user can tap immediately)
+      setTimeout(() => {
+        if (!isCapsuleOpened) crackOpenCapsule();
+      }, 550);
+    }
+
+    function crackOpenCapsule() {
+      if (isCapsuleOpened || !currentWonPrize) return;
+      isCapsuleOpened = true;
+
+      const capTop = document.getElementById('cap-top');
+      const capBottom = document.getElementById('cap-bottom');
+      const stage = document.getElementById('capsule-stage');
+      const prizeCard = document.getElementById('prize-card');
+
+      // Trigger split animations
+      capTop.classList.add('open-top');
+      capBottom.classList.add('open-bottom');
+
+      // Play celebration sound & confetti
+      playFanfareSound(currentWonPrize.rarity);
+      triggerConfetti(currentWonPrize.rarity);
+
+      // Save won prize into Wallet
+      const newCoupon = {
+        uid: 'c_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
+        emoji: currentWonPrize.emoji,
+        title: currentWonPrize.title,
+        rarity: currentWonPrize.rarity,
+        wonAt: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }),
+        used: false
+      };
+      wallet.unshift(newCoupon);
+      saveWallet();
+
+      // Populate Prize Card
+      const rarityStyle = RARITY_CONFIG[currentWonPrize.rarity] || RARITY_CONFIG.common;
+      const badgeEl = document.getElementById('prize-rarity-badge');
+      badgeEl.textContent = rarityStyle.label;
+      badgeEl.className = `inline-block px-4 py-1 rounded-full text-xs font-display font-bold uppercase tracking-wider mb-2 border-2 ${rarityStyle.badgeClass}`;
+
+      document.getElementById('prize-emoji').textContent = currentWonPrize.emoji;
+      document.getElementById('prize-title').textContent = currentWonPrize.title;
+      prizeCard.className = `w-full bg-white rounded-3xl border-4 ${rarityStyle.cardBorder} p-6 text-center shadow-2xl relative overflow-hidden reveal-prize`;
+
+      setTimeout(() => {
+        stage.classList.add('hidden');
+        prizeCard.classList.remove('hidden');
+      }, 280);
+    }
+
+    function closeRevealModal() {
+      const modal = document.getElementById('reveal-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('exit-slot-content').innerHTML = `<span class="text-pink-200/50 text-xs font-display">Ambil di sini</span>`;
+    }
+
+    function triggerConfetti(rarity) {
+      if (typeof confetti !== 'function') return;
+      const count = rarity === 'ssr' ? 120 : 65;
+      confetti({
+        particleCount: count,
+        spread: 75,
+        origin: { y: 0.6 },
+        colors: ['#FF8FB1', '#FFD166', '#9BF6FF', '#BDB2FF', '#FB6F92']
+      });
+    }
+
+    // =========================================================================
+    // 5. COUPON WALLET ('Kuponku') LOGIC
+    // =========================================================================
+    function openWalletModal() {
+      renderWalletList();
+      const modal = document.getElementById('wallet-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeWalletModal() {
+      const modal = document.getElementById('wallet-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderWalletList() {
+      const listEl = document.getElementById('wallet-list');
+      const statsEl = document.getElementById('wallet-stats');
+      
+      const activeCount = wallet.filter(c => !c.used).length;
+      statsEl.textContent = `Aktif: ${activeCount} • Total Didapat: ${wallet.length}`;
+
+      if (wallet.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-10 px-4">
+            <div class="text-5xl mb-3">🧸</div>
+            <p class="font-display font-bold text-lg text-pink-500">Dompet Kupon Masih Kosong</p>
+            <p class="text-xs text-amber-800/70 font-semibold mt-1">Putar mesin gacha di depan untuk mengumpulkan hadiah kencan!</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = wallet.map(coupon => {
+        const rarityStyle = RARITY_CONFIG[coupon.rarity] || RARITY_CONFIG.common;
+        return `
+          <div class="relative bg-white rounded-2xl border-2 ${coupon.used ? 'border-slate-200 opacity-75' : rarityStyle.cardBorder} p-3.5 shadow-sm flex items-center justify-between gap-3 overflow-hidden">
+            
+            <!-- Left Ticket Stub Notch -->
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-12 h-12 rounded-2xl ${coupon.used ? 'bg-slate-100' : 'bg-pink-50'} flex items-center justify-center text-2xl shrink-0 border border-pink-100">
+                ${coupon.emoji}
+              </div>
+              <div class="min-w-0">
+                <span class="inline-block text-[10px] font-display font-bold px-2 py-0.5 rounded-full border ${rarityStyle.badgeClass} mb-0.5">
+                  ${rarityStyle.label.split('•')[0].trim()}
+                </span>
+                <h3 class="font-display font-bold text-sm sm:text-base text-amber-950 truncate ${coupon.used ? 'line-through text-slate-400' : ''}">
+                  ${escapeHtml(coupon.title)}
+                </h3>
+                <p class="text-[11px] text-slate-400 font-bold">Didapat: ${coupon.wonAt}</p>
+              </div>
+            </div>
+
+            <!-- Right Action / Used Stamp -->
+            <div class="shrink-0">
+              ${coupon.used ? `
+                <div class="stamp-used border-2 border-rose-500 text-rose-500 font-display font-extrabold text-[11px] px-2.5 py-1 rounded-lg uppercase tracking-wider select-none bg-rose-50/80">
+                  SUDAH DIPAKAI ✓
+                </div>
+              ` : `
+                <button onclick="redeemCoupon('${coupon.uid}')"
+                  class="btn-kawaii bg-emerald-400 hover:bg-emerald-500 text-white font-display font-bold text-xs px-3.5 py-2 rounded-full border-2 border-emerald-600">
+                  Gunakan Kupon
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function redeemCoupon(uid) {
+      const idx = wallet.findIndex(c => c.uid === uid);
+      if (idx === -1) return;
+
+      wallet[idx].used = true;
+      saveWallet();
+      renderWalletList();
+      playCoinSound();
+      triggerConfetti('common');
+      showToast(`Kupon "${wallet[idx].title}" berhasil diklaim! 💖`);
+    }
+
+    // =========================================================================
+    // 6. CUSTOMIZE PRIZES PANEL ('Atur Hadiah') LOGIC
+    // =========================================================================
+    function openEditModal() {
+      resetPrizeForm();
+      renderEditPrizesList();
+      const modal = document.getElementById('edit-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEditModal() {
+      const modal = document.getElementById('edit-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function setEmoji(emoji) {
+      document.getElementById('input-emoji').value = emoji;
+    }
+
+    function renderEditPrizesList() {
+      const container = document.getElementById('edit-prizes-list');
+      if (prizes.length === 0) {
+        container.innerHTML = `<p class="text-center text-sm text-slate-400 py-6 font-bold">Belum ada hadiah. Tambahkan di form atas ya!</p>`;
+        return;
+      }
+
+      container.innerHTML = prizes.map(p => {
+        const rarityStyle = RARITY_CONFIG[p.rarity] || RARITY_CONFIG.common;
+        return `
+          <div class="flex items-center justify-between gap-2 bg-pink-50/60 hover:bg-pink-50 border border-pink-200 rounded-2xl px-3.5 py-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-2xl shrink-0">${p.emoji}</span>
+              <div class="min-w-0">
+                <p class="font-bold text-sm text-amber-950 truncate">${escapeHtml(p.title)}</p>
+                <span class="inline-block text-[10px] font-display font-bold px-2 py-0.2 rounded-full border ${rarityStyle.badgeClass}">
+                  ${rarityStyle.label}
+                </span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="editPrizeItem('${p.id}')" title="Edit"
+                class="w-8 h-8 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-800 flex items-center justify-center text-xs font-bold border border-amber-300">
+                ✏️
+              </button>
+              <button type="button" onclick="deletePrizeItem('${p.id}')" title="Hapus"
+                class="w-8 h-8 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-600 flex items-center justify-center text-xs font-bold border border-rose-300">
+                🗑️
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function savePrizeForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-prize-id').value;
+      const emoji = document.getElementById('input-emoji').value.trim() || '🎁';
+      const title = document.getElementById('input-title').value.trim();
+      const rarity = document.getElementById('input-rarity').value;
+
+      if (!title) return;
+
+      if (id) {
+        // Update existing prize
+        const index = prizes.findIndex(p => p.id === id);
+        if (index !== -1) {
+          prizes[index] = { id, emoji, title, rarity };
+          showToast('Hadiah berhasil diperbarui! ✨');
+        }
+      } else {
+        // Add new prize
+        prizes.unshift({
+          id: 'p_' + Date.now(),
+          emoji,
+          title,
+          rarity
+        });
+        showToast('Hadiah baru ditambahkan ke mesin! 🎀');
+      }
+
+      savePrizes();
+      resetPrizeForm();
+      renderEditPrizesList();
+    }
+
+    function editPrizeItem(id) {
+      const item = prizes.find(p => p.id === id);
+      if (!item) return;
+
+      document.getElementById('edit-prize-id').value = item.id;
+      document.getElementById('input-emoji').value = item.emoji;
+      document.getElementById('input-title').value = item.title;
+      document.getElementById('input-rarity').value = item.rarity;
+
+      document.getElementById('btn-submit-prize').textContent = 'Simpan Perubahan';
+      document.getElementById('btn-cancel-edit').classList.remove('hidden');
+      document.getElementById('input-title').focus();
+    }
+
+    function deletePrizeItem(id) {
+      if (prizes.length <= 1) {
+        showToast('Minimal harus ada 1 hadiah di dalam mesin ya! 🥺');
+        return;
+      }
+      prizes = prizes.filter(p => p.id !== id);
+      savePrizes();
+      renderEditPrizesList();
+      showToast('Hadiah dihapus dari daftar');
+    }
+
+    function resetPrizeForm() {
+      document.getElementById('edit-prize-id').value = '';
+      document.getElementById('input-emoji').value = '🎁';
+      document.getElementById('input-title').value = '';
+      document.getElementById('input-rarity').value = 'common';
+      document.getElementById('btn-submit-prize').textContent = '+ Tambah Hadiah';
+      document.getElementById('btn-cancel-edit').classList.add('hidden');
+    }
+
+    function resetToDefaultPrizes() {
+      prizes = [...DEFAULT_PRIZES];
+      savePrizes();
+      resetPrizeForm();
+      renderEditPrizesList();
+      showToast('Daftar hadiah dikembalikan ke default! 🔄');
+    }
+
+    // =========================================================================
+    // 7. UTILITIES & INITIALIZATION
+    // =========================================================================
+    let toastTimeout = null;
+    function showToast(message) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-text');
+      text.textContent = message;
+
+      box.classList.remove('opacity-0', 'translate-y-4');
+      box.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-4');
+        box.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // Initialize App on Window Load
+    window.addEventListener('DOMContentLoaded', () => {
+      loadData();
+      renderDomeCapsules();
+    });
+  </script>
+</body>
+</html>
